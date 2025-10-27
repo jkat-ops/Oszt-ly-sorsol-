@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diák Sorsoló / Csoportosító</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.4}
+    body{max-width:980px;margin:28px auto;padding:18px}
+    h1{font-size:1.4rem;margin-bottom:6px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    textarea{width:100%;height:240px;padding:12px;resize:vertical}
+    label{font-weight:600;font-size:0.95rem}
+    .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    button{padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fafafa;cursor:pointer}
+    button.primary{background:#1f7ed8;color:#fff;border:none}
+    .results{padding:12px;border:1px dashed #ddd;border-radius:8px;background:#fff}
+    .list{list-style:none;padding:0;margin:0}
+    .list li{padding:6px 8px;border-radius:6px;margin:6px 0;border:1px solid #eee;background:#fbfbfb}
+    .highlight{background:#fffae6;border-color:#ffd86b}
+    .group{padding:8px;border-radius:8px;border:1px solid #e6eef9;background:#f6fbff;margin-bottom:12px}
+    .small{font-size:0.85rem;color:#555}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    input[type=number]{width:110px;padding:6px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <h1>Diák sorsoló — sorrendezés, csoportosítás és kihúzás</h1>
+  <p class="small">Sorold be a diákok neveit egy sorba (minden név új sorba). Használd a gombokat a műveletekhez.</p>
+  <div class="grid">
+    <div>
+      <label for="names">Diákok (egy név / sor)</label>
+      <textarea id="names" placeholder="Pl.:\nJános Kovács\nAnna Szabó\n...">János Kovács
+Anna Szabó
+Bence Tóth
+Eszter Nagy
+Kata Varga
+Máté Horváth
+Lili Balogh
+Gábor Kiss
+Nóra Molnár
+Dani Farkas</textarea>
+
+      <div class="controls">
+        <button id="shuffleBtn" class="primary">Véletlens
